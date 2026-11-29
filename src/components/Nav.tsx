@@ -22,14 +22,24 @@ export default function Nav() {
         >
           Cag<span className="text-accent">Lo</span>
         </a>
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-          className="rounded-full p-2 text-muted transition-colors hover:bg-ink/10 hover:text-accent"
-        >
-          {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
-        </button>
+        <div className="flex items-center gap-2">
+          <nav aria-label="Main">
+            <a
+              href="#about"
+              className="rounded px-3 py-2 text-sm text-muted transition-colors hover:text-ink"
+            >
+              About
+            </a>
+          </nav>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="rounded-full p-2 text-muted transition-colors hover:bg-ink/10 hover:text-accent"
+          >
+            {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
+          </button>
+        </div>
       </div>
     </header>
   )

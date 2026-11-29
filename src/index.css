@@ -167,6 +167,31 @@
   }
 }
 
+/* Trait coin (About): reuses .coin-inner / .coin-face / .coin-back / .coin-icon / .coin-label,
+   so this wrapper must give them what .coin gives the hero coin: a square size container (cqi) and perspective.
+   No cursor or floor shadow: it isn't clickable. */
+.trait-coin {
+  display: block;
+  width: 14rem;
+  aspect-ratio: 1;
+  perspective: 1200px;
+  container-type: inline-size;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: normal;
+}
+/* Phone medallion: the label would be unreadable this small (the heading names the trait), so icon only. */
+.trait-coin-small {
+  width: 3.5rem;
+}
+.trait-coin-small .coin-label {
+  display: none;
+}
+.trait-coin-small .coin-icon {
+  width: 46cqi;
+  height: 46cqi;
+}
+
 /* ---------- Hero ---------- */
 
 /* Spotlight from above, centred where the coin sits; fades into the stage. */
