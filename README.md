@@ -21,9 +21,10 @@ src/
 ├── index.css              Tailwind, theme tokens (stage, ink, muted, line, accent, gold, fonts), focus ring, custom CSS
 ├── data/profile.ts        content: name, role, intro, portrait path, coin traits
 ├── data/about.ts          content: About heading, intro, one story per trait
-├── data/projects.ts       content: projects in display order (text, stack, link, images)
-├── sections/              page sections; each has an id (Hero → id="hero", About → id="about", Projects → id="projects")
-└── components/            everything else (Nav, Coin, TraitCoin, FloatingCoin, Lightbox, ProjectDialog, BasilienceDetails, CagLoDetails)
+├── data/projects.ts       content: Basilience and CagLo (gallery teaser, details, stack, images)
+├── data/contact.ts        content: Contact heading, intro, links
+├── sections/              page sections; each has an id (Hero → id="hero", About → id="about", Projects → id="projects", Contact → id="contact")
+└── components/            everything else (Nav, Footer, Coin, TraitCoin, FloatingCoin, Lightbox, ProjectDialog, BasilienceDetails, CagLoDetails)
 public/images/             portrait, project images
 ```
 

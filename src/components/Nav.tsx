@@ -22,16 +22,17 @@ export default function Nav() {
         >
           Cag<span className="text-accent">Lo</span>
         </a>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Main">
             {[
               ['#about', 'About'],
               ['#projects', 'Projects'],
+              ['#contact', 'Contact'],
             ].map(([href, label]) => (
               <a
                 key={href}
                 href={href}
-                className="rounded px-3 py-2 text-sm text-muted transition-colors hover:text-ink"
+                className="rounded px-2 py-2 text-sm text-muted transition-colors hover:text-ink sm:px-3"
               >
                 {label}
               </a>
