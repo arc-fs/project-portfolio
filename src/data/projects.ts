@@ -61,10 +61,17 @@ export const basilience = {
 export const caglo = {
   name: 'CagLo',
   kind: 'Personal project, in progress',
-  teaser: 'This portfolio, built section by section.',
+  teaser: 'An evolving space for the things I build and the ideas behind them.',
   summary:
-    'This portfolio, built section by section, with an interactive flipping coin as its signature.',
+    'Built with curiosity. Designed with intention. Always learning.',
   role: 'Creative direction, design decisions, content, and AI-assisted development.',
   stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-  link: { label: 'Source on GitHub', href: 'https://github.com/arc-fs/project-portfolio' },
+  // A still of the hero; recapture when the hero changes.
+  image: {
+    src: '/images/caglo-hero.jpg',
+    alt: "The CagLo opening screen: the CagL wordmark completed by a silver coin bearing Angelo's portrait.",
+    width: 1280,
+    height: 800,
+  },
+  link:{ label: 'Source on GitHub', href: 'https://github.com/arc-fs/project-portfolio' },
 }

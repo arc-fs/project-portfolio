@@ -33,17 +33,21 @@ export default function Projects() {
             teaser={basilience.teaser}
             hint="Explore Basilience"
             onOpen={show('basilience')}
+            columns="lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]"
           >
-            {/* Revealed on hover or keyboard focus (index.css .reveal-*); the modal shows it to everyone. */}
-            <img
-              src={basilience.image.src}
-              alt=""
-              aria-hidden
-              width={basilience.image.width}
-              height={basilience.image.height}
-              loading="lazy"
-              className="reveal-shot pointer-events-none absolute top-1/2 right-10 hidden w-[34%] max-w-[24rem] rounded-xl bg-white shadow-2xl lg:block dark:brightness-90"
-            />
+            {/* The device with one app screen in front of it. The cutaway has a white background. */}
+            <div className="pb-6 sm:pb-8">
+              <img
+                {...basilience.image}
+                loading="lazy"
+                className="h-auto w-[88%] rounded-xl bg-white shadow-2xl dark:brightness-90"
+              />
+              <img
+                {...basilience.screens[1]}
+                loading="lazy"
+                className="absolute right-0 bottom-0 h-auto w-[24%] rounded-[1rem] border-4 border-neutral-900 bg-white shadow-2xl sm:rounded-[1.25rem] sm:border-[5px] dark:brightness-90"
+              />
+            </div>
           </ProjectCard>
           <ProjectCard
             name={caglo.name}
@@ -51,7 +55,14 @@ export default function Projects() {
             teaser={caglo.teaser}
             hint="View CagLo"
             onOpen={show('caglo')}
-          />
+            columns="lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+          >
+            <img
+              {...caglo.image}
+              loading="lazy"
+              className="h-auto w-full rounded-xl border border-line shadow-2xl"
+            />
+          </ProjectCard>
         </div>
       </div>
 
@@ -75,15 +86,18 @@ type CardProps = {
   teaser: string
   hint: string
   onOpen: (e: MouseEvent<HTMLButtonElement>) => void
-  children?: ReactNode // optional visual revealed on hover
+  columns: string // lg grid split: the wider the visual column, the more the project leads
+  children: ReactNode // the project's visual
 }
 
-// One spotlight panel per project, same type scale for both. The name's button is stretched over the
-// whole card (after:inset-0): one Tab stop, one name for screen readers, the whole card clickable.
-// A button can't hold a heading, so it sits inside it; the card shows the focus ring instead.
-function ProjectCard({ name, kind, teaser, hint, onOpen, children }: CardProps) {
+// One spotlight panel per project, same type scale for both: text, then the visual (beside it from lg).
+// The name's button is stretched over the whole card (after:inset-0): one Tab stop, one name, the whole
+// card clickable. A button can't hold a heading, so it sits inside it; the card shows the focus ring.
+function ProjectCard({ name, kind, teaser, hint, onOpen, columns, children }: CardProps) {
   return (
-    <article className="reveal project-stage relative overflow-hidden rounded-2xl border border-line p-6 sm:p-10 lg:min-h-[22rem] lg:p-14 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-accent">
+    <article
+      className={`reveal project-stage relative grid items-center gap-10 overflow-hidden rounded-2xl border border-line p-6 sm:p-10 lg:gap-12 lg:p-14 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-accent ${columns}`}
+    >
       <div className="max-w-[34rem]">
         <h3 className="font-serif text-[clamp(2.5rem,5vw,3.75rem)] leading-none font-light tracking-[-0.02em]">
           <button
@@ -101,7 +115,8 @@ function ProjectCard({ name, kind, teaser, hint, onOpen, children }: CardProps) 
           {hint} <ArrowRight className="size-4" />
         </p>
       </div>
-      {children}
+      {/* pointer-events-none lets clicks reach the stretched button underneath. */}
+      <div className="project-shot pointer-events-none relative">{children}</div>
     </article>
   )
 }
