@@ -4,7 +4,7 @@ export const profile = {
   name: 'Angelo Caguiat',
   role: 'Aspiring full-stack developer.',
   intro:
-    "I'm Angelo Caguiat, an aspiring full-stack developer interested in building web applications, designing systems, and understanding how things work behind the scenes.",
+    "Interested in building web applications, designing systems, and understanding how things work behind the scenes.",
   portrait: '/images/angelo-portrait.jpg',
 }
 

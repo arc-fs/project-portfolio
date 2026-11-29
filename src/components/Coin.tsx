@@ -34,7 +34,7 @@ export default function Coin() {
           </span>
         </span>
       </button>
-      <p className="text-sm text-neutral-500 dark:text-neutral-400" aria-hidden>
+      <p className="coin-caption" aria-hidden>
         Flip the coin
       </p>
       <p className="sr-only" aria-live="polite">
