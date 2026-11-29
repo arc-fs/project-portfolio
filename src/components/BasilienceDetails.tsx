@@ -88,7 +88,14 @@ export default function BasilienceDetails({ titleId }: { titleId: string }) {
         <h3 id="basilience-stack" className={label}>
           Built with
         </h3>
-        <p className="mt-3 leading-[1.7] text-muted">{p.stack.join(', ')}</p>
+        <dl className="mt-3 space-y-3 leading-[1.7]">
+          {p.stack.map((s) => (
+            <div key={s.group}>
+              <dt>{s.group}</dt>
+              <dd className="text-muted">{s.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <Lightbox image={viewing} onClose={() => setViewing(null)} />
