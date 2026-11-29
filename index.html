@@ -8,6 +8,7 @@
     <meta name="description" content="Angelo Caguiat — aspiring full-stack developer." />
     <script>
       // Apply the saved (or OS) theme before first paint, so there is no light flash.
+      // The 'theme' key and 'dark' class must match toggleTheme() in src/components/Nav.tsx.
       try {
         var t = localStorage.getItem('theme')
         if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))

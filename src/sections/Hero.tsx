@@ -2,6 +2,8 @@ import Coin from '../components/Coin'
 import { profile } from '../data/profile'
 
 export default function Hero() {
+  // On desktop the hero fills the screen below the nav: 4rem in min-h matches the nav's h-16 in Nav.tsx.
+  // The "hero" id is also used by FloatingCoin to know when the hero has left the screen.
   return (
     <section
       id="hero"

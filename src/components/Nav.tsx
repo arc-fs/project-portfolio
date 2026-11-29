@@ -5,6 +5,7 @@ export default function Nav() {
   // index.html already set the class before render; read it instead of recomputing.
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
 
+  // The 'theme' key and 'dark' class must match the script in index.html that applies them on load.
   function toggleTheme() {
     const next = !dark
     document.documentElement.classList.toggle('dark', next)
@@ -17,7 +18,7 @@ export default function Nav() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a
           href="#top"
-          className="rounded font-serif text-xl font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="rounded font-serif text-xl font-semibold tracking-tight"
         >
           Cag<span className="text-accent">Lo</span>
         </a>
@@ -25,7 +26,7 @@ export default function Nav() {
           type="button"
           onClick={toggleTheme}
           aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-          className="rounded-full p-2 text-neutral-600 transition-colors hover:bg-neutral-200/70 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent dark:text-neutral-300 dark:hover:bg-neutral-800"
+          className="rounded-full p-2 text-neutral-600 transition-colors hover:bg-neutral-200/70 hover:text-accent dark:text-neutral-300 dark:hover:bg-neutral-800"
         >
           {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
         </button>

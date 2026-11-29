@@ -5,9 +5,15 @@ export default function Coin() {
   // Each click adds one half-turn. Even steps face front (portrait), odd steps face back (a trait).
   const [step, setStep] = useState(0)
   const onPortrait = step % 2 === 0
-  // Steps 1–2 → trait 0, 3–4 → trait 1, ... The back only changes on the click that flips TO it (while it still
-  // faces away), never on the flip back to the portrait — otherwise the next trait flashes mid-flip.
-  const trait = traits[Math.max(0, Math.floor((step - 1) / 2)) % traits.length]
+  // Which trait the back face holds:
+  //   step:       0  1  2  3  4  5  6  7 ...
+  //   showing:    P  T0 P  T1 P  T2 P  T0 ...   (P = portrait, T = trait)
+  //   traitIndex: 0  0  0  1  1  2  2  0 ...
+  // It changes only on clicks that flip TO the back (while the back still faces away),
+  // never on the flip back to the portrait, otherwise the next trait would flash mid-flip.
+  const flipsToBack = Math.ceil(step / 2) // how many times the coin has landed on its back
+  const traitIndex = Math.max(0, flipsToBack - 1) % traits.length
+  const trait = traits[traitIndex]
 
   return (
     <div className="flex flex-col items-center gap-5">
@@ -15,12 +21,12 @@ export default function Coin() {
         type="button"
         onClick={() => setStep((s) => s + 1)}
         aria-label="Flip coin"
-        className="coin rounded-full outline-offset-8 focus-visible:outline-2 focus-visible:outline-accent"
+        className="coin rounded-full outline-offset-8"
       >
         {/* Rotation keeps growing so the coin always spins the same way. */}
         <span className="coin-inner" style={{ transform: `rotateY(${step * 180}deg)` }}>
           <span className="coin-face" aria-hidden={!onPortrait}>
-            <img src={profile.portrait} alt="" className="coin-portrait" />
+            <img src={profile.portrait} alt="" className="coin-portrait portrait-crop" />
           </span>
           <span className="coin-face coin-back" aria-hidden={onPortrait}>
             <trait.Icon className="coin-icon" strokeWidth={1.5} aria-hidden />

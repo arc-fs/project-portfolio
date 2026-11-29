@@ -26,6 +26,15 @@
   }
 }
 
+/* One focus ring for every keyboard-focused element. In the base layer, so a utility
+   like outline-offset-8 can still adjust it per element. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
 /* ---------- Custom CSS ---------- */
 
 /* Coin: fixed square box; only the inner layer rotates, so size and position never change. */
@@ -84,8 +93,12 @@
   height: calc(100% - 11cqi);
   border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 28%; /* keep the face centred in the circle */
   box-shadow: 0 0 0 0.6cqi var(--color-gold);
+}
+
+/* Crops the tall portrait so the face sits in the centre of a circle. Used by both coins. */
+.portrait-crop {
+  object-position: 50% 28%;
 }
 
 .coin-icon {
