@@ -111,7 +111,7 @@ function ProjectCard({ name, kind, teaser, hint, onOpen, columns, children }: Ca
         </h3>
         <p className="mt-3 font-serif text-xl text-muted italic">{kind}</p>
         <p className="mt-6 text-lg leading-[1.7]">{teaser}</p>
-        <p className="reveal-hint mt-8 inline-flex items-center gap-2 text-accent" aria-hidden>
+        <p className="mt-8 inline-flex items-center gap-2 text-accent" aria-hidden>
           {hint} <ArrowRight className="size-4" />
         </p>
       </div>

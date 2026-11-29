@@ -21,7 +21,7 @@
   --color-line: var(--line);
 }
 :root {
-  --accent: oklch(50.8% 0.118 165.612); /* emerald-700: darker for contrast on light */
+  --accent: oklch(48% 0.112 165.612); /* just under emerald-700: 4.5:1+ as text on the light stage */
   --stage: #e6ebe8; /* page background: overcast studio */
   --spot: #ffffff; /* spotlight glow */
   --ink: #14201c; /* main text */
@@ -221,19 +221,7 @@
 }
 
 /* Project cards: the visual is always shown. On hover (real pointers only) or keyboard focus it lifts
-   slightly and the hint brightens. Reduced motion: nothing moves. */
-.reveal-hint {
-  opacity: 0.75;
-  transition: opacity 400ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .reveal:hover .reveal-hint {
-    opacity: 1;
-  }
-}
-.reveal:has(:focus-visible) .reveal-hint {
-  opacity: 1;
-}
+   slightly. Reduced motion: nothing moves. */
 @media (prefers-reduced-motion: no-preference) {
   .project-shot {
     transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -245,11 +233,6 @@
   }
   .reveal:has(:focus-visible) .project-shot {
     translate: 0 -0.5rem;
-  }
-}
-@media (hover: none) {
-  .reveal-hint {
-    opacity: 1;
   }
 }
 
