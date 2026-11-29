@@ -6,6 +6,10 @@ export const profile = {
   intro:
     "Interested in building web applications, designing systems, and understanding how things work behind the scenes.",
   portrait: '/images/angelo-portrait.jpg',
+  links: [
+    { label: 'See projects', href: '#projects' },
+    { label: 'Get in touch', href: '#contact' },
+  ],
 }
 
 // Shown on the coin's back face, in this order, between portrait flips.

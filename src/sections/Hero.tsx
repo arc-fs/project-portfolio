@@ -34,7 +34,7 @@ export default function Hero() {
       className="hero-stage relative isolate flex flex-col items-center overflow-hidden px-6 pt-12 pb-20 text-center lg:min-h-[calc(100svh-4rem)] lg:justify-center lg:py-12"
     >
       {/* The letters are decoration (the h1 carries the name); the coin stays reachable. */}
-      <div className="wordmark flex flex-col items-start text-left lg:flex-row lg:items-end">
+      <div className="wordmark flex flex-col items-start text-left lg:flex-row lg:items-end sm:landscape:flex-row sm:landscape:items-end">
         <span aria-hidden>Cag</span>
         <div className="flex items-end">
           <span aria-hidden>L</span>
@@ -54,6 +54,17 @@ export default function Hero() {
         <p className="mt-3 font-serif text-xl italic sm:text-2xl">{profile.role}</p>
         <hr className="mx-auto mt-7 w-16 border-t-2 border-accent" />
         <p className="mx-auto mt-7 max-w-[34rem] text-lg leading-[1.7] text-muted">{profile.intro}</p>
+        <p className="mt-5 flex flex-wrap justify-center gap-x-8">
+          {profile.links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="inline-flex min-h-11 items-center rounded text-accent underline underline-offset-4 hover:text-ink"
+            >
+              {l.label}
+            </a>
+          ))}
+        </p>
       </div>
     </section>
   )
