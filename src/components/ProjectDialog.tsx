@@ -16,6 +16,7 @@ type Props = {
 export default function ProjectDialog({ open, labelledBy, wide, returnFocusTo, onClose, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
+  const body = useRef<HTMLDivElement>(null)
 
   // Compare and correct, so running twice (Strict Mode) never calls showModal() on an open dialog.
   useEffect(() => {
@@ -23,6 +24,7 @@ export default function ProjectDialog({ open, labelledBy, wide, returnFocusTo, o
     if (!d) return
     if (open && !d.open) {
       d.showModal()
+      body.current?.scrollTo(0, 0) // the browser keeps the last scroll position; only works once shown
       closeButton.current?.focus()
     } else if (!open && d.open) {
       d.close()
@@ -62,7 +64,7 @@ export default function ProjectDialog({ open, labelledBy, wide, returnFocusTo, o
         >
           <X className="size-6" aria-hidden />
         </button>
-        <div className="overflow-y-auto px-6 pt-16 pb-10 sm:px-10 sm:pt-12 sm:pb-12">{children}</div>
+        <div ref={body} className="overflow-y-auto px-6 pt-16 pb-10 sm:px-10 sm:pt-12 sm:pb-12">{children}</div>
       </div>
     </dialog>
   )
