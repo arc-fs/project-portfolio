@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* Theme follows the .dark class on <html> (set in index.html, toggled in Nav), not the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Coin gold: one value for the main coin (var(--color-gold)) and Tailwind classes (ring-gold). */
+@theme {
+  --color-gold: #c9a54b;
+}
+
+/* One green accent: darker on light backgrounds for contrast, brighter on dark. */
+@theme inline {
+  --color-accent: var(--accent);
+}
+:root {
+  --accent: oklch(50.8% 0.118 165.612); /* emerald-700 */
+}
+.dark {
+  --accent: oklch(76.5% 0.177 163.223); /* emerald-400 */
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Custom CSS ---------- */
+
+/* Coin: fixed square box; only the inner layer rotates, so size and position never change. */
+.coin {
+  display: block;
+  width: clamp(15rem, 34vw, 28rem);
+  aspect-ratio: 1;
+  perspective: 1200px;
+  container-type: inline-size; /* lets text and icon scale with the coin (cqi units) */
+  cursor: pointer;
+}
+
+.coin-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.coin-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqi;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  /* brushed silver: soft highlight over a metallic sweep */
+  background:
+    radial-gradient(circle at 32% 24%, rgb(255 255 255 / 0.85), transparent 45%),
+    conic-gradient(from 210deg, #c3c7cd, #f3f4f6, #a7abb2, #e6e8eb, #b5b9bf, #c3c7cd);
+  /* rim, then a thin gold ring, then depth */
+  box-shadow:
+    inset 0 0 0 3cqi #d6d9dd,
+    inset 0 0 0 3.8cqi var(--color-gold),
+    inset 0 0.6cqi 3cqi rgb(0 0 0 / 0.3),
+    0 4cqi 9cqi -3cqi rgb(0 0 0 / 0.45);
+}
+
+.dark .coin-face {
+  filter: brightness(0.88);
+}
+
+.coin-back {
+  transform: rotateY(180deg);
+}
+
+.coin-portrait {
+  position: absolute;
+  inset: 5.5cqi;
+  width: calc(100% - 11cqi);
+  height: calc(100% - 11cqi);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 28%; /* keep the face centred in the circle */
+  box-shadow: 0 0 0 0.6cqi var(--color-gold);
+}
+
+.coin-icon {
+  width: 16cqi;
+  height: 16cqi;
+  color: var(--color-gold);
+}
+
+.coin-label {
+  max-width: 70%;
+  font-family: var(--font-serif);
+  font-size: 8.5cqi;
+  line-height: 1.1;
+  text-align: center;
+  color: #464b53;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.7); /* engraved look */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-inner {
+    transition: none;
+  }
+}
