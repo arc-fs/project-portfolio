@@ -18,7 +18,7 @@ npm run lint     # oxlint
 index.html                 page shell; applies the saved theme before first paint
 src/
 ├── App.tsx                assembles the page top to bottom
-├── index.css              Tailwind, theme tokens (accent, gold), global focus ring, custom CSS
+├── index.css              Tailwind, theme tokens (stage, ink, muted, line, accent, gold, fonts), focus ring, custom CSS
 ├── data/profile.ts        content: name, role, intro, portrait path, coin traits
 ├── sections/              page sections; each has an id (e.g. Hero → id="hero")
 └── components/            everything else (Nav, Coin, FloatingCoin)

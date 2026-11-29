@@ -14,7 +14,7 @@ export default function Nav() {
   }
 
   return (
-    <header className="sticky top-0 z-20 border-b border-neutral-200/70 bg-stone-50/80 backdrop-blur dark:border-neutral-800/70 dark:bg-neutral-950/80">
+    <header className="sticky top-0 z-20 border-b border-line bg-stage/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a
           href="#top"
@@ -26,7 +26,7 @@ export default function Nav() {
           type="button"
           onClick={toggleTheme}
           aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-          className="rounded-full p-2 text-neutral-600 transition-colors hover:bg-neutral-200/70 hover:text-accent dark:text-neutral-300 dark:hover:bg-neutral-800"
+          className="rounded-full p-2 text-muted transition-colors hover:bg-ink/10 hover:text-accent"
         >
           {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
         </button>

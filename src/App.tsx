@@ -11,7 +11,7 @@ function App() {
         {/* TEMPORARY (Phase 1): gives the page scroll height to test FloatingCoin. Replace with real sections in Phase 2. */}
         <section
           aria-label="Temporary placeholder"
-          className="mx-auto min-h-[150svh] max-w-6xl border-t border-dashed border-neutral-300 px-6 py-24 text-center text-neutral-500 dark:border-neutral-700"
+          className="mx-auto min-h-[150svh] max-w-6xl border-t border-dashed border-line px-6 py-24 text-center text-muted"
         >
           <p>Temporary placeholder — more sections coming soon.</p>
         </section>
