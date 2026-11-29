@@ -21,9 +21,10 @@ src/
 ├── index.css              Tailwind, theme tokens (stage, ink, muted, line, accent, gold, fonts), focus ring, custom CSS
 ├── data/profile.ts        content: name, role, intro, portrait path, coin traits
 ├── data/about.ts          content: About heading, intro, one story per trait
-├── sections/              page sections; each has an id (Hero → id="hero", About → id="about")
-└── components/            everything else (Nav, Coin, TraitCoin, FloatingCoin)
-public/images/             portrait
+├── data/projects.ts       content: projects in display order (text, stack, link, images)
+├── sections/              page sections; each has an id (Hero → id="hero", About → id="about", Projects → id="projects")
+└── components/            everything else (Nav, Coin, TraitCoin, FloatingCoin, Lightbox, ProjectDialog, BasilienceDetails, CagLoDetails)
+public/images/             portrait, project images
 ```
 
 - **Changing text or adding a coin trait** → edit `src/data/profile.ts` only.

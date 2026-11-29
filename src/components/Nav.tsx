@@ -24,12 +24,18 @@ export default function Nav() {
         </a>
         <div className="flex items-center gap-2">
           <nav aria-label="Main">
-            <a
-              href="#about"
-              className="rounded px-3 py-2 text-sm text-muted transition-colors hover:text-ink"
-            >
-              About
-            </a>
+            {[
+              ['#about', 'About'],
+              ['#projects', 'Projects'],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                className="rounded px-3 py-2 text-sm text-muted transition-colors hover:text-ink"
+              >
+                {label}
+              </a>
+            ))}
           </nav>
           <button
             type="button"
