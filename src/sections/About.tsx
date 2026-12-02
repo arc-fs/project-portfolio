@@ -57,6 +57,9 @@ export default function About() {
             Sticky inside the grid, so it stops at the end of the section. */}
         <div className="hidden self-start lg:sticky lg:top-[calc(50svh-5rem)] lg:block">
           <TraitCoin faces={coin.faces} flips={coin.flips} />
+          <p className="coin-caption mt-5 text-center" aria-hidden>
+            Turns as you read
+          </p>
         </div>
 
         <div>
