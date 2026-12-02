@@ -347,3 +347,134 @@ html:has(dialog[open]) {
     transition: none;
   }
 }
+
+/* ---------- Coin intro: split and merge (CoinIntro.tsx; index.html adds the classes) ---------- */
+
+/* State 1 "hold": the hero's light-up waits on its first frame (both-fill keeps it dark, dim, hidden),
+   and a plain stage covers the page from first paint until the React stage is up. */
+html.intro-hold .hero-stage::before,
+html.intro-hold .wordmark,
+html.intro-hold .hero-text {
+  animation-play-state: paused;
+}
+html.intro-hold::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: var(--color-stage);
+}
+/* States 1-2: the real coin is hidden and held flat, so the measured landing spot can't move.
+   Only the coin is hidden: its caption lights up with the wordmark instead of popping in at the swap. */
+html.intro-coin .coin-tilt {
+  transform: none;
+}
+html.intro-coin .coin-tilt .coin {
+  visibility: hidden;
+}
+
+/* The stage, with the hero's spotlight centred on the landing spot. */
+.intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background:
+    radial-gradient(ellipse 40% 45% at var(--spot-x, 50%) var(--spot-y, 40%), var(--color-spot), transparent 75%),
+    var(--color-stage);
+}
+/* The intro coin: placed and sized on the measured hero coin by CoinIntro; .coin gives the size
+   container (cqi), perspective for the doors and the floor shadow. */
+.intro-coin-split {
+  position: fixed;
+  z-index: 51;
+  display: none;
+  pointer-events: none;
+  cursor: default;
+  will-change: transform;
+}
+/* One wrapper per door: carries the fade and the perspective (opacity below 1 would flatten the door's 3D).
+   0.001, not 0: invisible but already painted when it fades in (fully transparent layers are skipped). */
+.intro-door-wrap {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  opacity: 0.001;
+}
+/* Each door is the full intro coin face cut down the middle, hinged on its outer edge, in its own 3D space. */
+.intro-door {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.intro-left {
+  transform-origin: 0 50%;
+}
+.intro-right {
+  transform-origin: 100% 50%;
+}
+/* The cut is only along the seam; the other sides reach past the coin so its soft cast shadow isn't
+   clipped (otherwise the merged coin's shadow pops in at the merge). */
+.intro-left .intro-door-face {
+  clip-path: inset(-25% 50% -25% -25%);
+}
+.intro-right .intro-door-face {
+  clip-path: inset(-25% -25% -25% 50%);
+}
+.intro-door-face {
+  backface-visibility: visible;
+}
+/* Thickness: silver half-discs stacked behind each door's face; seen at an angle they read as the edge. */
+.intro-rim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #8d9299, #d9dce0 45%, #9ea3aa);
+  box-shadow: inset 0 0 0 0.8cqi #b9965a;
+}
+.intro-left .intro-rim {
+  right: 50%;
+  border-radius: 100% 0 0 100% / 50%;
+}
+.intro-right .intro-rim {
+  left: 50%;
+  border-radius: 0 100% 100% 0 / 50%;
+}
+/* The flat metal where the coin was cut: a strip on the seam turned to face sideways; its width is the
+   edge depth (RIMS x RIM_GAP in CoinIntro). Edge-on, so invisible, once the doors are shut. */
+.intro-cut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4.8cqi;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  background:
+    linear-gradient(90deg, transparent 46%, var(--color-gold) 46%, var(--color-gold) 54%, transparent 54%),
+    repeating-linear-gradient(0deg, #c9ccd1 0 1px, #b3b7bd 1px 3px);
+  border-radius: 0.6cqi;
+}
+/* Intro-only coin face: the CagLo wordmark engraved in the silver, "Lo" in gold like the nav logo. */
+.intro-heads {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 24cqi;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #464b53;
+  text-shadow:
+    0 0.3cqi 0 rgb(255 255 255 / 0.75),
+    0 -0.2cqi 0 rgb(0 0 0 / 0.15);
+}
+.intro-heads-lo {
+  color: var(--color-gold);
+  text-shadow:
+    0 0.3cqi 0 rgb(255 247 220 / 0.6),
+    0 -0.2cqi 0 rgb(80 60 10 / 0.25);
+}
+/* The merged coin (portrait under, CagLo on top): invisible but painted until the doors meet. */
+.intro-merged {
+  position: absolute;
+  inset: 0;
+  opacity: 0.001;
+}

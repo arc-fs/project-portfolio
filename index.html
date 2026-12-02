@@ -21,6 +21,16 @@
         if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
           document.documentElement.classList.add('dark')
       } catch (e) {}
+      // Coin intro (src/components/CoinIntro.tsx): decided before first paint, once per tab session.
+      // The classes hold the hero's light-up and hide its coin; the timeout is a last-resort cleanup.
+      try {
+        if (!sessionStorage.getItem('intro-seen') && !location.hash && scrollY === 0 &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          sessionStorage.setItem('intro-seen', '1')
+          document.documentElement.classList.add('intro-hold', 'intro-coin')
+          setTimeout(function () { document.documentElement.classList.remove('intro-hold', 'intro-coin') }, 5500)
+        }
+      } catch (e) {}
     </script>
   </head>
   <body class="bg-stage text-ink antialiased">

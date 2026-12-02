@@ -24,7 +24,7 @@ src/
 ├── data/projects.ts       content: Basilience and CagLo (gallery teaser, details, stack, images)
 ├── data/contact.ts        content: Contact heading, intro, links
 ├── sections/              page sections; each has an id (Hero → id="hero", About → id="about", Projects → id="projects", Contact → id="contact")
-└── components/            everything else (Nav, Footer, Coin, TraitCoin, FloatingCoin, Lightbox, ProjectDialog, BasilienceDetails, CagLoDetails)
+└── components/            everything else (Nav, Footer, CoinIntro, Coin, TraitCoin, FloatingCoin, Lightbox, ProjectDialog, BasilienceDetails, CagLoDetails)
 public/images/             portrait, project images
 ```
 
