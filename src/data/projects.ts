@@ -61,7 +61,7 @@ export const basilience = {
 
 export const caglo = {
   name: 'CagLo',
-  kind: 'Personal project, in progress',
+  kind: 'Personal project',
   teaser: 'An evolving space for the things I build and the ideas behind them.',
   summary:
     'Built with curiosity. Designed with intention. Always learning.',
