@@ -12,6 +12,18 @@ export default function Nav() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
   const [active, setActive] = useState<string | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  // The hero's big "CagL●" already brands the first screen, so the small logo waits until the hero has
+  // mostly left (same rule as FloatingCoin: under 20% of the hero on screen).
+  const [showLogo, setShowLogo] = useState(false)
+  useEffect(() => {
+    const hero = document.getElementById('hero')
+    if (!hero) return
+    const observer = new IntersectionObserver(([entry]) => setShowLogo(entry.intersectionRatio < 0.2), {
+      threshold: [0, 0.2],
+    })
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [])
   const menuButton = useRef<HTMLButtonElement>(null)
 
   // Escape closes the phone menu and puts focus back on its button.
@@ -59,7 +71,11 @@ export default function Nav() {
         </a>
         <a
           href="#top"
-          className="rounded font-serif text-xl font-semibold tracking-tight"
+          aria-hidden={!showLogo}
+          tabIndex={showLogo ? undefined : -1}
+          className={`rounded font-serif text-xl font-semibold tracking-tight transition-opacity duration-300 motion-reduce:transition-none ${
+            showLogo ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
         >
           Cag<span className="text-accent">Lo</span>
         </a>

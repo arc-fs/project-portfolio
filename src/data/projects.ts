@@ -47,8 +47,8 @@ export const basilience = {
     {
       src: '/images/basilience-parameters.png',
       alt: 'Parameters monitoring screen showing pH, EC, air temperature, humidity, water temperature and water level.',
-      width: 391,
-      height: 842,
+      width: 282,
+      height: 613,
     },
     {
       src: '/images/basilience-devices.png',

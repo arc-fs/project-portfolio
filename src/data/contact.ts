@@ -6,7 +6,7 @@ export const contact: {
 } = {
   heading: 'Your call.',
   intro:
-    "I'm a fourth-year IT student preparing for my on-the-job training. If you'd like to talk about a project or an opportunity, you can find me here.",
+    "If you have a project, an opportunity, or a question about something I've built, I'd be glad to hear from you.",
   links: [
     { label: 'Email', href: 'mailto:angelo.rcaguiat@gmail.com', detail: 'angelo.rcaguiat@gmail.com' },
     { label: 'GitHub', href: 'https://github.com/arc-fs' },
