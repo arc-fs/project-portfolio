@@ -11,7 +11,7 @@ function App() {
   return (
     <>
       <Nav />
-      <main>
+      <main id="main" className="scroll-mt-16">
         <Hero />
         <About />
         <Projects />

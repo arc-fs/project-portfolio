@@ -1,3 +1,4 @@
+import { RotateCw } from 'lucide-react'
 import { useState } from 'react'
 import { profile, traits } from '../data/profile'
 
@@ -34,8 +35,8 @@ export default function Coin() {
           </span>
         </span>
       </button>
-      <p className="coin-caption" aria-hidden>
-        Flip the coin
+      <p className="coin-caption inline-flex items-center gap-1.5" aria-hidden>
+        <RotateCw className="size-4" /> Flip the coin
       </p>
       <p className="sr-only" aria-live="polite">
         Showing: {onPortrait ? `portrait of ${profile.name}` : trait.label}

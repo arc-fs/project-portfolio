@@ -198,7 +198,9 @@ export default function CoinIntro() {
   if (!active || gone) return null
   return (
     <div aria-hidden className="intro">
-      <div ref={stage} className="intro-stage" />
+      <div ref={stage} className="intro-stage">
+        <p className="intro-skip">Tap or press any key to skip</p>
+      </div>
       {/* .coin gives the size container (cqi), perspective and the hero coin's floor shadow; it isn't
           inside .coin-tilt, so hero rules don't match it. */}
       <div ref={coin} className="coin intro-coin-split">
