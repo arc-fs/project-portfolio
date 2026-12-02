@@ -15,16 +15,19 @@ export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="projects-spot scroll-mt-16 border-t border-line">
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-32">
-        <h2
-          id="projects-title"
-          className="font-serif text-[clamp(2.5rem,5vw,4rem)] leading-[1.05] font-light tracking-[-0.02em]"
-        >
-          Projects
-        </h2>
-        <hr className="mt-7 w-16 border-t-2 border-accent" />
-        <p className="mt-10 max-w-[38rem] font-serif text-xl leading-[1.6] sm:text-2xl">
-          Two things I've worked on so far: a capstone I built with my team, and the portfolio you're reading.
-        </p>
+        {/* The page's strongest opening (the main event): the largest heading, and from 1150px up a two-column
+            spread with the intro beside it, bottom-aligned. Narrower, the intro column would be too thin, so they stack. */}
+        <div className="min-[1150px]:grid min-[1150px]:grid-cols-[auto_minmax(0,30rem)] min-[1150px]:items-end min-[1150px]:justify-between min-[1150px]:gap-x-16">
+          <h2
+            id="projects-title"
+            className="font-serif text-[clamp(3.5rem,7vw,6rem)] leading-[0.95] font-light tracking-[-0.03em]"
+          >
+            Projects
+          </h2>
+          <p className="mt-6 max-w-[38rem] font-serif text-xl leading-[1.6] sm:text-2xl min-[1150px]:mt-0 min-[1150px]:pb-2">
+            Two things I've worked on so far: a capstone I built with my team, and the portfolio you're reading.
+          </p>
+        </div>
 
         <div className="mt-12 space-y-6 lg:mt-16 lg:space-y-8">
           <ProjectCard

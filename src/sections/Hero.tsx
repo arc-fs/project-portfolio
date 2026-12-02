@@ -52,8 +52,8 @@ export default function Hero() {
           {profile.name}
         </h1>
         <p className="mt-3 font-serif text-xl italic sm:text-2xl">{profile.role}</p>
-        <hr className="mx-auto mt-7 w-16 border-t-2 border-accent" />
-        <p className="mx-auto mt-7 max-w-[34rem] text-lg leading-[1.7] text-muted">{profile.intro}</p>
+        {/* The space that used to hold the green rule (2 x 1.75rem + the rule) still separates the role and intro. */}
+        <p className="mx-auto mt-14 max-w-[34rem] text-lg leading-[1.7] text-muted">{profile.intro}</p>
         <p className="mt-5 flex flex-wrap justify-center gap-x-8">
           {profile.links.map((l) => (
             <a
