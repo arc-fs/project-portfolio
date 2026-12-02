@@ -170,7 +170,7 @@
   }
 }
 
-/* Trait coin (About): reuses .coin-inner / .coin-face / .coin-back / .coin-icon / .coin-label,
+/* Trait coin (About medals, CagLo project coin): reuses .coin-inner / .coin-face / .coin-back / .coin-icon / .coin-label,
    so this wrapper must give them what .coin gives the hero coin: a square size container (cqi) and perspective.
    No cursor or floor shadow: it isn't clickable. */
 .trait-coin {
@@ -182,17 +182,6 @@
   font-weight: 400;
   letter-spacing: normal;
   line-height: normal;
-}
-/* Phone medallion: the label would be unreadable this small (the heading names the trait), so icon only. */
-.trait-coin-small {
-  width: 3.5rem;
-}
-.trait-coin-small .coin-label {
-  display: none;
-}
-.trait-coin-small .coin-icon {
-  width: 46cqi;
-  height: 46cqi;
 }
 
 /* CagLo project coin (Projects): a clickable trait-coin with a portrait front; flips via .coin-inner.
@@ -221,6 +210,115 @@
   .project-stage {
     background: radial-gradient(ellipse 40% 75% at 22% 45%, var(--color-spot), transparent 75%);
   }
+}
+
+/* About medals: trait coins whose front shows only a numeral; pressing one turns it to its trait. */
+.medal .trait-coin {
+  position: relative;
+  isolation: isolate; /* keeps the glow below behind the coin */
+  width: 11rem;
+}
+/* Front: the numeral struck in gold, engraved like the trait labels. */
+.medal-numeral {
+  font-family: var(--font-serif);
+  font-size: 34cqi;
+  line-height: 1;
+  color: var(--color-gold);
+  /* Trim the line box to the capital height, so the face's flex centring centres the glyph itself. */
+  text-box: trim-both cap alphabetic;
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7),
+    0 -1px 0 rgb(0 0 0 / 0.15);
+}
+/* Browsers without text-box: nudge down by the gap a serif leaves below its capitals. */
+@supports not (text-box: trim-both cap alphabetic) {
+  .medal-numeral {
+    translate: 0 0.08em;
+  }
+}
+/* The cue that a medal opens: a soft gold glow behind each unturned medal that slowly breathes.
+   It fades on the turned medal; reduced motion keeps it still. */
+.medal .trait-coin::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-gold) 45%, transparent), transparent);
+  opacity: 0.35;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+.medal[data-revealed] .trait-coin::before {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .medal .trait-coin {
+    transition: scale 200ms ease;
+  }
+  .medal:hover .trait-coin {
+    scale: 1.03;
+  }
+  .medal:not([data-revealed]) .trait-coin::before {
+    animation: medal-breathe 3.2s ease-in-out infinite;
+  }
+  .medal:not([data-revealed]):hover .trait-coin::before,
+  .medal:not([data-revealed]):focus-visible .trait-coin::before {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+@keyframes medal-breathe {
+  50% {
+    opacity: 0.6;
+  }
+}
+/* Touch screens can't hover, so the glow is a little stronger there. */
+@media (hover: none) {
+  .medal .trait-coin::before {
+    inset: -18%;
+    opacity: 0.55;
+  }
+  @keyframes medal-breathe {
+    50% {
+      opacity: 0.9;
+    }
+  }
+}
+/* Phones: three small medals in a row; the label would be unreadable, so icon only (the story names it). */
+@media (width < 40rem) {
+  .medal .trait-coin {
+    width: 5.5rem;
+  }
+  .medal .coin-label {
+    display: none;
+  }
+  .medal .coin-icon {
+    width: 40cqi;
+    height: 40cqi;
+  }
+}
+
+/* Contact frame: a thin gold line, doubled from sm up like a struck coin's rim. */
+.contact-frame {
+  border: 1px solid color-mix(in oklab, var(--color-gold) 55%, transparent);
+}
+@media (width >= 40rem) {
+  .contact-frame {
+    outline: 1px solid color-mix(in oklab, var(--color-gold) 25%, transparent);
+    outline-offset: 0.5rem;
+  }
+}
+
+/* Footer: the coin's reeded edge. */
+.coin-edge {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-gold) 0 2px,
+    color-mix(in oklab, var(--color-gold) 35%, var(--color-stage)) 2px 6px
+  );
+  border-radius: 2px;
+  opacity: 0.8;
 }
 
 /* Project cards: the visual is always shown. On hover (real pointers only) or keyboard focus it lifts
