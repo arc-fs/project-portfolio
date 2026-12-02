@@ -1,5 +1,5 @@
-import { Moon, Sun } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 const links = [
   ['about', 'About'],
@@ -11,6 +11,20 @@ export default function Nav() {
   // index.html already set the class before render; read it instead of recomputing.
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
   const [active, setActive] = useState<string | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  // Escape closes the phone menu and puts focus back on its button.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButton.current?.focus()
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   // The section crossing a thin band across the middle of the screen is the one being read.
   useEffect(() => {
@@ -50,13 +64,30 @@ export default function Nav() {
           Cag<span className="text-accent">Lo</span>
         </a>
         <div className="flex items-center gap-1 sm:gap-2">
-          <nav aria-label="Main">
+          {/* Phones: the links live in a dropdown under the header, opened by this button. */}
+          <button
+            ref={menuButton}
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="main-nav"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((o) => !o)}
+            className="rounded-full p-2 text-muted transition-colors hover:bg-ink/10 hover:text-ink sm:hidden"
+          >
+            {menuOpen ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+          </button>
+          <nav
+            id="main-nav"
+            aria-label="Main"
+            className={`${menuOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-16 flex-col border-b border-line bg-stage px-4 py-2 sm:static sm:flex sm:flex-row sm:border-0 sm:bg-transparent sm:p-0`}
+          >
             {links.map(([id, label]) => (
               <a
                 key={id}
                 href={`#${id}`}
+                onClick={() => setMenuOpen(false)}
                 aria-current={active === id ? 'location' : undefined}
-                className="rounded px-2 py-2 text-sm text-muted transition-colors hover:text-ink sm:px-3 aria-[current=location]:text-ink aria-[current=location]:underline aria-[current=location]:decoration-accent aria-[current=location]:decoration-2 aria-[current=location]:underline-offset-8"
+                className="rounded px-2 py-3 text-base text-muted transition-colors hover:text-ink sm:px-3 sm:py-2 sm:text-sm aria-[current=location]:text-ink aria-[current=location]:underline aria-[current=location]:decoration-accent aria-[current=location]:decoration-2 aria-[current=location]:underline-offset-8"
               >
                 {label}
               </a>

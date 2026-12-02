@@ -34,7 +34,7 @@ export default function Hero() {
       className="hero-stage relative isolate flex flex-col items-center overflow-hidden px-6 pt-12 pb-20 text-center lg:min-h-[calc(100svh-4rem)] lg:justify-center lg:py-12"
     >
       {/* The letters are decoration (the h1 carries the name); the coin stays reachable. */}
-      <div className="wordmark flex flex-col items-start text-left lg:flex-row lg:items-end sm:landscape:flex-row sm:landscape:items-end">
+      <div className="wordmark flex flex-row items-end text-left">
         <span aria-hidden>Cag</span>
         <div className="flex items-end">
           <span aria-hidden>L</span>
@@ -46,7 +46,7 @@ export default function Hero() {
       <div className="hero-text">
         <h1
           id="hero-title"
-          className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-none font-light tracking-[-0.02em]"
+          className="font-serif text-[clamp(2.75rem,6vw,4.5rem)] leading-none font-normal tracking-[-0.025em]"
         >
           <span className="sr-only">CagLo, </span>
           {profile.name}

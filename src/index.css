@@ -274,27 +274,18 @@ html:has(dialog[open]) {
   }
 }
 
-/* "CagL" + coin as the "o". Two lines on portrait screens ("Cag" / "L●"), one line on desktop and wide
-   landscape (the flex classes in Hero.tsx match). Capped by screen height so the name stays in view.
+/* "CagL" + coin as the "o", on one line at every size. One fluid size instead of per-breakpoint steps:
+   the whole mark is ~3.66em wide, so 23vw fills a phone's width yet still fits inside the hero's side
+   padding (even at 320px);
+   capped at 14rem on big screens and at 26svh so it never pushes the name below the first screen.
    The coin is sized in em, so it always scales with the letters. */
 .wordmark {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: min(34vw, 20svh);
+  font-size: min(23vw, 14rem, 26svh);
   line-height: 0.75;
   letter-spacing: -0.03em;
-  row-gap: 0.25em; /* phones: keeps the coin clear of the "g" on the line above */
   margin-bottom: 5.5rem; /* room for the coin's floor shadow and caption, which hang below it */
-}
-@media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
-  .wordmark {
-    font-size: min(15vw, 14rem, 26svh); /* also fits the first screen's height */
-  }
-}
-@media (orientation: landscape) and (max-height: 32rem) {
-  .wordmark {
-    font-size: min(15vw, 20svh); /* phones held sideways */
-  }
 }
 .wordmark .coin {
   width: 1.5em;
