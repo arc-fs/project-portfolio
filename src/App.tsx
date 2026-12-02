@@ -1,3 +1,4 @@
+import CoinIntro from './components/CoinIntro'
 import FloatingCoin from './components/FloatingCoin'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
@@ -18,6 +19,7 @@ function App() {
       </main>
       <Footer />
       <FloatingCoin />
+      <CoinIntro />
     </>
   )
 }
