@@ -55,9 +55,11 @@ export default function About() {
       <div className="mx-auto grid max-w-6xl gap-x-16 px-6 py-20 lg:grid-cols-[16rem_minmax(0,1fr)] lg:py-32">
         {/* Centred in the space below the 4rem nav: (100svh + 4rem) / 2 minus half the 14rem coin.
             Sticky inside the grid, so it stops at the end of the section. */}
-        <div className="hidden self-start lg:sticky lg:top-[calc(50svh-5rem)] lg:block">
+        {/* w-fit: exactly the coin's width, so the caption below is centred under the coin, not the column. */}
+        <div className="relative hidden w-fit self-start lg:sticky lg:top-[calc(50svh-5rem)] lg:block">
           <TraitCoin faces={coin.faces} flips={coin.flips} />
-          <p className="coin-caption mt-5 text-center" aria-hidden>
+          {/* Hangs below the coin (absolute) so it doesn't add height: the centring above is for the coin alone. */}
+          <p className="coin-caption absolute inset-x-0 top-full mt-5 text-center" aria-hidden>
             Turns as you read
           </p>
         </div>
