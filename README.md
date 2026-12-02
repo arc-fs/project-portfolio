@@ -2,7 +2,7 @@
 
 A single-page developer portfolio, built one section at a time.
 Stack: React, TypeScript, Vite, Tailwind CSS v4 and Lucide React icons.
-
+visit at https://caglo.vercel.app/
 ## Run it
 
 ```bash
