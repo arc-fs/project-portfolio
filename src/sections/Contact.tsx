@@ -43,7 +43,8 @@ export default function Contact() {
           {contact.links
             .filter((link) => link.detail)
             .map((link) => (
-              <p key={link.href} className="mt-6 hidden break-all text-muted sm:block">
+              // The row above ends in an arrow, so its words sit half an arrow left of centre: match them.
+              <p key={link.href} className="mt-6 hidden break-all text-muted sm:block sm:-translate-x-3.5">
                 {link.detail}
               </p>
             ))}
